@@ -1,0 +1,403 @@
+:root {
+    --samarkand-blue: #0d47a1;
+    --turquoise: #00838f;
+    --gold: #d4af37;
+    --sand: #fdf8ee;
+    --dark-text: #1e293b;
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--sand);
+    color: var(--dark-text);
+    line-height: 1.65;
+}
+
+/* Шапка проекта */
+header {
+    background: linear-gradient(135deg, var(--samarkand-blue), var(--turquoise));
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    border-bottom: 6px solid var(--gold);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.author-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: #1e293b;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 1rem;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-size: 1.2rem;
+    max-width: 750px;
+    margin: 0 auto 25px;
+    opacity: 0.95;
+}
+
+.project-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--gold);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    color: #fff8dc;
+}
+
+/* Основной контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Введение */
+.intro-box {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    border-left: 6px solid var(--turquoise);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.intro-box h2 {
+    color: var(--samarkand-blue);
+    margin-bottom: 12px;
+}
+
+/* Фильтры по городам */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    background: white;
+    border: 2px solid var(--turquoise);
+    color: var(--turquoise);
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--turquoise);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 131, 143, 0.3);
+}
+
+/* Сетка 7 чудес */
+.wonders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.wonder-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border-top: 5px solid var(--gold);
+}
+
+.wonder-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-banner {
+    height: 200px;
+    background: linear-gradient(45deg, #0d47a1, #00acc1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.wonder-card:hover .card-banner img {
+    transform: scale(1.06);
+}
+
+.wonder-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+    background: var(--gold);
+    color: #1e293b;
+    font-weight: bold;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.city-tag {
+    position: absolute;
+    bottom: 12px;
+    right: 15px;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.68);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    backdrop-filter: blur(2px);
+}
+
+.card-content {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content h3 {
+    color: var(--samarkand-blue);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #475569;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.details-btn {
+    background: var(--samarkand-blue);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.25s;
+    width: 100%;
+}
+
+.details-btn:hover {
+    background: var(--turquoise);
+}
+
+/* Развёрнутый доклад */
+.report-section {
+    background: var(--card-bg);
+    padding: 36px;
+    border-radius: 18px;
+    border-top: 6px solid var(--samarkand-blue);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    margin-bottom: 40px;
+}
+
+.report-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.report-header h2 {
+    color: var(--samarkand-blue);
+    font-size: 1.7rem;
+}
+
+.report-tag {
+    background: #e0f7fa;
+    color: var(--turquoise);
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.report-article p {
+    color: #334155;
+    margin-bottom: 16px;
+    font-size: 1rem;
+    text-align: justify;
+}
+
+.report-article h3 {
+    color: var(--samarkand-blue);
+    font-size: 1.25rem;
+    margin: 24px 0 10px;
+    padding-left: 12px;
+    border-left: 4px solid var(--gold);
+}
+
+/* Заключение проекта */
+.conclusion-box {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    border-right: 6px solid var(--gold);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.conclusion-box h2 {
+    color: var(--samarkand-blue);
+    margin-bottom: 12px;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border-top: 8px solid var(--gold);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    animation: slideIn 0.25s ease;
+}
+
+.modal-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+#modalTitle {
+    color: var(--samarkand-blue);
+    margin-bottom: 8px;
+}
+
+#modalCity {
+    color: var(--turquoise);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.modal-desc p {
+    margin-bottom: 12px;
+    color: #334155;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-25px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 32px;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.85);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    color: #0f172a;
+}
+
+.modal-fact {
+    background: #fffbeb;
+    border-left: 4px solid var(--gold);
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+#modalFact {
+    margin-top: 5px;
+}
+
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 30px 20px;
+}
